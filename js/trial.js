@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var LIMIT_MS = 10 * 60 * 1000;          /* 体验时长：10 分钟 */
+  var LIMIT_MS = 3 * 24 * 60 * 60 * 1000;  /* 体验时长：3 天 */
   var CODE = 'QM88';                       /* 激活码：想换就改这一行（不区分大小写） */
 
   var K_START = 'qmTrialStart';            /* localStorage 键 */
@@ -39,8 +39,10 @@
 
   function fmt(ms) {
     var t = Math.max(0, Math.ceil(ms / 1000));
-    var m = Math.floor(t / 60);
+    var d = Math.floor(t / 86400);
+    var m = Math.floor((t % 86400) / 60);
     var s = t % 60;
+    if (d > 0) return d + '天' + m + ':' + (s < 10 ? '0' : '') + s;
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
@@ -65,8 +67,8 @@
       'font:15px/1.75 -apple-system,"PingFang SC",sans-serif;text-align:center;' +
       '-webkit-user-select:none;user-select:none';
     d.innerHTML =
-      '<div style="font-size:20px;font-weight:700;color:#0dc2b3;margin-bottom:12px">10 分钟体验已结束</div>' +
-      '<div style="color:#9aa4b2;max-width:330px;margin-bottom:22px">本体验版每次打开可试用 10 分钟，时间已用完。<br>如需长期使用，请向作者索取激活码。</div>' +
+      '<div style="font-size:20px;font-weight:700;color:#0dc2b3;margin-bottom:12px">3 天体验已结束</div>' +
+      '<div style="color:#9aa4b2;max-width:330px;margin-bottom:22px">本体验版可免费试用 3 天，时间已用完。<br>如需长期使用，请向作者索取激活码。</div>' +
       '<input id="qmTrialCode" placeholder="输入激活码" autocomplete="off" ' +
       'style="width:220px;padding:11px 12px;border-radius:10px;border:1px solid #30363d;background:#161b22;' +
       'color:#e6edf3;font-size:16px;text-align:center;outline:none">' +
